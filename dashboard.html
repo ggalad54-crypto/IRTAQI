@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ارتقِ | لوحة التحكم</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --green:#123c2d;
+  --green2:#1c6045;
+  --gold:#d6b66b;
+  --bg:#f4f7f3;
+  --white:#ffffff;
+  --text:#20352b;
+  --muted:#849188;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  background:var(--green);
+  color:white;
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:2px solid var(--gold);
+}
+.logo{font-size:25px;font-weight:800;color:var(--gold)}
+.logo small{display:block;font-size:10px;letter-spacing:3px;color:white}
+header a{color:white;text-decoration:none;font-size:13px}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.welcome{
+  background:linear-gradient(120deg,#103b2c,#236b4b);
+  color:white;
+  padding:28px;
+  border-radius:20px;
+  border:1px solid #b99b56;
+  margin-bottom:25px;
+}
+.welcome h1{margin:0 0 8px;font-size:25px}
+.welcome p{margin:0;color:#e4eadf;font-size:14px}
+.section-title{font-size:19px;margin:25px 0 14px}
+.tasks,.prayer,.tip{
+  background:white;
+  border-radius:17px;
+  padding:20px;
+  box-shadow:0 4px 18px #183b2810;
+}
+.task{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid #edf0ed;
+}
+.task:last-child{border:0}
+.task input{width:19px;height:19px;accent-color:#258052}
+.task span{flex:1;font-size:14px}
+.task.done span{text-decoration:line-through;color:#89958d}
+.tag{font-size:11px;color:#258052;background:#e9f5ed;padding:4px 9px;border-radius:20px}
+.stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:20px;
+}
+.stat{
+  background:white;
+  border-radius:17px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 4px 18px #183b2810;
+}
+.ring{
+  width:115px;height:115px;border-radius:50%;
+  margin:8px auto;
+  display:grid;place-items:center;
+  background:conic-gradient(#258052 0deg,#d6b66b 180deg,#e8eee8 180deg);
+  position:relative;
+}
+.ring:before{
+  content:"";position:absolute;
+  width:91px;height:91px;border-radius:50%;
+  background:white;
+}
+.ring strong{position:relative;font-size:23px}
+.stat h3{margin:5px 0;font-size:14px}
+.stat p{margin:0;color:var(--muted);font-size:12px}
+.xp{font-size:30px;font-weight:800;color:#b28b36;margin:12px}
+.prayer-feature{
+  background:linear-gradient(120deg,#123c2d,#1c6045);
+  color:white;border-radius:16px;padding:20px;
+  margin-bottom:14px;
+}
+.prayer-feature h3{margin:0 0 5px;color:var(--gold)}
+.prayer-feature p{margin:0;font-size:13px;color:#e4eadf}
+.prayer-times{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:7px;
+}
+.prayer-times div{
+  background:#f2f6f2;padding:12px 4px;
+  text-align:center;border-radius:10px;font-size:12px;
+}
+.prayer-times b{display:block;color:var(--green);margin-bottom:4px}
+.domains{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:12px;
+}
+.domain{
+  background:white;padding:17px 8px;text-align:center;
+  border-radius:15px;box-shadow:0 4px 18px #183b2810;
+}
+.domain .emoji{font-size:25px}
+.domain h3{font-size:13px;margin:8px 0 3px}
+.domain p{font-size:11px;color:var(--muted);margin:0}
+.tip{border-right:4px solid var(--gold);font-size:14px}
+.tip strong{color:var(--green)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:650px){
+  .container{margin:20px auto}
+  .welcome{padding:23px}
+  .welcome h1{font-size:21px}
+  .domains{grid-template-columns:repeat(2,1fr)}
+  .domain:last-child{grid-column:span 2}
+  .prayer-times{gap:5px}
+  .prayer-times div{font-size:10px;padding:10px 2px}
+  .stats{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ارتقِ <small>IRTAQI</small></div>
+  <a href="index.html">الصفحة الرئيسية</a>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h1>أهلاً بك في رحلتك 🌿</h1>
+    <p>ابنِ نفسك، نظّم حياتك، وارتقِ بدينك ودنياك.</p>
+  </section>
+
+  <h2 class="section-title">مهام اليوم</h2>
+  <section class="tasks" id="tasks">
+    <label class="task">
+      <input type="checkbox">
+      <span>قراءة القرآن الكريم</span>
+      <small class="tag">العبادة</small>
+    </label>
+    <label class="task">
+      <input type="checkbox">
+      <span>ممارسة الرياضة</span>
+      <small class="tag">الصحة</small>
+    </label>
+    <label class="task">
+      <input type="checkbox">
+      <span>قراءة وتعلم شيء جديد</span>
+      <small class="tag">العقل</small>
+    </label>
+    <label class="task">
+      <input type="checkbox">
+      <span>العمل على أهداف المستقبل</span>
+      <small class="tag">المستقبل</small>
+    </label>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <h3>إنجاز اليوم</h3>
+      <div class="ring" id="ring">
+        <strong id="percent">0%</strong>
+      </div>
+      <p id="completed">0 من 4 مهام مكتملة</p>
+    </div>
+    <div class="stat">
+      <h3>رصيد النقاط</h3>
+      <div class="xp" id="xp">0 XP</div>
+      <p>أنجز مهامك واجمع النقاط</p>
+    </div>
+  </section>
+
+  <h2 class="section-title">الصلاة القادمة 🕌</h2>
+  <section class="prayer">
+    <div class="prayer-feature">
+      <h3>مواقيت الصلاة</h3>
+      <p>سيتم تحديد الصلاة القادمة والمواقيت حسب موقعك بعد ربط خدمة الصلاة.</p>
+    </div>
+    <div class="prayer-times">
+      <div><b>الفجر</b>—:—</div>
+      <div><b>الظهر</b>—:—</div>
+      <div><b>العصر</b>—:—</div>
+      <div><b>المغرب</b>—:—</div>
+      <div><b>العشاء</b>—:—</div>
+    </div>
+  </section>
+
+  <h2 class="section-title">مجالات حياتك</h2>
+  <section class="domains">
+    <div class="domain"><div class="emoji">🕌</div><h3>العبادة</h3><p>دينك وعبادتك</p></div>
+    <div class="domain"><div class="emoji">💪</div><h3>الصحة</h3><p>جسمك وصحتك</p></div>
+    <div class="domain"><div class="emoji">🧠</div><h3>العقل</h3><p>علمك ومهاراتك</p></div>
+    <div class="domain"><div class="emoji">🚀</div><h3>المستقبل</h3><p>أهدافك وطموحك</p></div>
+    <div class="domain"><div class="emoji">🎯</div><h3>الانضباط</h3><p>وقتك وعاداتك</p></div>
+  </section>
+
+  <h2 class="section-title">نصيحة اليوم ✨</h2>
+  <section class="tip">
+    <strong>تذكّر:</strong>
+    لا تحتاج أن تغيّر حياتك كلها في يوم واحد.
+    ابدأ بخطوة صغيرة، واستمر عليها.
+  </section>
+
+</main>
+
+<footer>ارتقِ IRTAQI — رحلتك نحو الأفضل تبدأ اليوم.</footer>
+
+<script>
+const checks = document.querySelectorAll('#tasks input');
+const percent = document.getElementById('percent');
+const completed = document.getElementById('completed');
+const xp = document.getElementById('xp');
+const ring = document.getElementById('ring');
+
+function updateProgress(){
+  let count = 0;
+  checks.forEach(check => {
+    if(check.checked){
+      count++;
+      check.closest('.task').classList.add('done');
+    } else {
+      check.closest('.task').classList.remove('done');
+    }
+  });
+  const value = Math.round(count / checks.length * 100);
+  percent.textContent = value + '%';
+  completed.textContent = count + ' من ' + checks.length + ' مهام مكتملة';
+  xp.textContent = (count * 10) + ' XP';
+  ring.style.background =
+    `conic-gradient(#258052 ${value * 3.6}deg,#e8eee8 0deg)`;
+}
+checks.forEach(check => check.addEventListener('change',updateProgress));
+</script>
+
+</body>
+</html>
