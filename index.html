@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b14">
+<title>ارتقِ | ابنِ نفسك وارتقِ بحياتك</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#071b14;
+  --surface:#10291f;
+  --surface2:#153629;
+  --green:#20a66a;
+  --gold:#d9b66c;
+  --white:#f4f5ed;
+  --muted:#a5b6aa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  line-height:1.8;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.container{width:min(1120px,90%);margin:auto}
+
+/* Navigation */
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(7,27,20,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid #ffffff12;
+}
+.nav{
+  height:76px;display:flex;
+  align-items:center;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-icon{
+  width:43px;height:43px;border-radius:14px;
+  background:linear-gradient(145deg,#237e53,#0d3827);
+  display:grid;place-items:center;
+  color:var(--gold);font-size:25px;
+  border:1px solid #d9b66c55;
+}
+.brand-name{font-size:23px;font-weight:900}
+.brand-name span{color:var(--gold);font-size:11px;display:block;letter-spacing:3px;line-height:1}
+.nav-links{display:flex;gap:30px;color:var(--muted);font-size:14px}
+.nav-links a:hover{color:var(--gold)}
+.nav-btn{
+  background:transparent;border:1px solid #d9b66c88;
+  color:var(--gold);padding:9px 20px;border-radius:10px;
+  font-weight:700;
+}
+.menu-btn{display:none;background:none;color:white;border:0;font-size:25px}
+
+/* Hero */
+.hero{
+  min-height:590px;display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;gap:45px;padding:75px 0;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  color:var(--gold);font-size:13px;
+  background:#d9b66c12;border:1px solid #d9b66c35;
+  padding:7px 14px;border-radius:30px;margin-bottom:22px;
+}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%}
+.hero h1{font-size:clamp(35px,5vw,58px);line-height:1.45;font-weight:900;margin-bottom:17px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:16px;max-width:510px;margin-bottom:30px}
+.actions{display:flex;gap:13px;flex-wrap:wrap}
+.primary{
+  background:linear-gradient(135deg,#d9b66c,#b88c40);
+  color:#17251b;border:0;padding:13px 27px;
+  border-radius:11px;font-weight:900;font-size:15px;
+  box-shadow:0 8px 30px #d9b66c22;
+}
+.secondary{
+  border:1px solid #ffffff35;background:#ffffff08;
+  color:var(--white);padding:12px 24px;border-radius:11px;
+}
+.hero-visual{
+  min-height:370px;position:relative;
+  display:grid;place-items:center;
+}
+.glow{
+  position:absolute;width:280px;height:280px;
+  background:#16895435;filter:blur(70px);border-radius:50%;
+}
+.orbit{
+  width:min(330px,85vw);height:330px;
+  border:1px solid #d9b66c45;border-radius:50%;
+  display:grid;place-items:center;position:relative;
+  box-shadow:0 0 80px #16895418,inset 0 0 70px #16895415;
+}
+.orbit:before,.orbit:after{
+  content:"";position:absolute;border:1px solid #ffffff14;
+  border-radius:50%;inset:25px;
+}
+.orbit:after{inset:52px;border-color:#d9b66c25}
+.emblem{
+  width:145px;height:145px;border-radius:35px;
+  background:linear-gradient(145deg,#1b7049,#09281c);
+  border:1px solid #d9b66c77;
+  display:grid;place-items:center;
+  font-size:68px;color:var(--gold);
+  box-shadow:0 20px 65px #0008;
+}
+.float-card{
+  position:absolute;background:#17372a;
+  border:1px solid #ffffff20;border-radius:13px;
+  padding:12px 16px;font-size:12px;color:var(--muted);
+  box-shadow:0 12px 35px #0005;
+}
+.float-card strong{display:block;color:var(--gold);font-size:15px}
+.card-one{top:42px;right:-5px}
+.card-two{bottom:40px;left:-5px}
+
+/* General sections */
+.section{padding:75px 0}
+.section-heading{text-align:center;margin-bottom:38px}
+.section-heading small{color:var(--gold);font-weight:700}
+.section-heading h2{font-size:30px;margin:8px 0}
+.section-heading p{color:var(--muted);font-size:14px}
+.intro-box{
+  background:linear-gradient(120deg,#153629,#0d251b);
+  border:1px solid #ffffff12;border-radius:20px;
+  padding:32px;display:grid;
+  grid-template-columns:1fr 1fr;gap:30px;align-items:center;
+}
+.intro-box h3{font-size:24px;margin-bottom:12px}
+.intro-box p{color:var(--muted);font-size:14px}
+.intro-mark{
+  min-height:180px;display:grid;place-items:center;
+  color:var(--gold);font-size:65px;
+  background:radial-gradient(circle,#1e704b44,transparent 70%);
+}
+
+/* Areas */
+.areas{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:13px;
+}
+.area{
+  background:var(--surface);border:1px solid #ffffff12;
+  border-radius:16px;padding:22px 12px;text-align:center;
+  transition:.25s;
+}
+.area:hover{
+  transform:translateY(-6px);
+  border-color:#d9b66c88;background:var(--surface2);
+}
+.area-icon{font-size:29px;margin-bottom:9px}
+.area h3{font-size:15px;margin-bottom:5px}
+.area p{font-size:11px;color:var(--muted)}
+
+/* Features */
+.features{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+}
+.feature{
+  background:#10291f;border:1px solid #ffffff12;
+  padding:22px;border-radius:15px;
+}
+.feature-icon{font-size:24px;color:var(--gold)}
+.feature h3{font-size:16px;margin:8px 0}
+.feature p{color:var(--muted);font-size:13px}
+
+/* Final */
+.final-box{
+  text-align:center;padding:55px 20px;
+  border:1px solid #d9b66c35;border-radius:22px;
+  background:radial-gradient(ellipse at top,#1b5036,#0b2118 70%);
+}
+.final-box h2{font-size:29px;margin-bottom:10px}
+.final-box p{color:var(--muted);margin-bottom:23px}
+footer{
+  border-top:1px solid #ffffff12;
+  padding:24px 0;margin-top:65px;
+  text-align:center;color:var(--muted);font-size:12px;
+}
+footer strong{color:var(--gold)}
+
+@media(max-width:800px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  .nav-btn{padding:7px 12px;font-size:12px}
+  .hero{grid-template-columns:1fr;text-align:center;padding:55px 0 35px;gap:15px}
+  .hero p{margin:0 auto 25px}
+  .actions{justify-content:center}
+  .hero-visual{min-height:340px}
+  .areas{grid-template-columns:repeat(2,1fr)}
+  .area:last-child{grid-column:span 2}
+  .intro-box{grid-template-columns:1fr;text-align:center}
+  .features{grid-template-columns:1fr}
+  .section{padding:55px 0}
+  .section-heading h2{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#">
+      <div class="brand-icon">↗</div>
+      <div class="brand-name">ارتقِ<small>IRTAQI</small></div>
+    </a>
+    <nav class="nav-links">
+      <a href="#home">الرئيسية</a>
+      <a href="#about">عن ارتقِ</a>
+      <a href="#areas">مجالات التطوير</a>
+      <a href="#features">المميزات</a>
+    </nav>
+    <button class="nav-btn" onclick="goToAreas()">ابدأ رحلتك</button>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="container hero" id="home">
+  <div>
+    <div class="eyebrow"><span class="dot"></span> رحلتك تبدأ بخطوة</div>
+    <h1>رحلتك نحو الأفضل <span>تبدأ اليوم.</span></h1>
+    <p>ابنِ عاداتك، نظّم وقتك، واصنع حياة تفتخر بها. اجعل كل يوم فرصة جديدة لتصبح أفضل.</p>
+    <div class="actions">
+      <button class="primary" onclick="goToAreas()">ابدأ رحلتك ←</button>
+      <a class="secondary" href="#about">اكتشف ارتقِ</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="glow"></div>
+    <div class="orbit"><div class="emblem">ارتقِ</div></div>
+    <div class="float-card card-one">رحلتك نحو الأفضل<strong>تبدأ الآن ✦</strong></div>
+    <div class="float-card card-two">كل خطوة تصنع فرقاً<strong>استمر في التقدم ↗</strong></div>
+  </div>
+</section>
+
+<section class="container section" id="about">
+  <div class="intro-box">
+    <div>
+      <div class="eyebrow">ما هو ارتقِ؟</div>
+      <h3>حياتك تستحق أن تكون أفضل.</h3>
+      <p>ارتقِ مساحة تساعدك على تنظيم يومك وتطوير نفسك في جوانب الحياة المختلفة. اجمع أهدافك ومهامك في جدول واحد، وتقدم خطوة بعد خطوة نحو حياة أكثر توازناً وانضباطاً.</p>
+    </div>
+    <div class="intro-mark">✧ ارتقِ ✧</div>
+  </div>
+</section>
+
+<section class="container section" id="areas">
+  <div class="section-heading">
+    <small>طوّر جوانب حياتك</small>
+    <h2>خمسة مجالات تصنع الفرق</h2>
+    <p>التطور الحقيقي يبدأ عندما تهتم بجميع جوانب حياتك.</p>
+  </div>
+  <div class="areas">
+    <div class="area"><div class="area-icon">☪</div><h3>العبادة</h3><p>ارتقِ بروحك وصلتك بالله</p></div>
+    <div class="area"><div class="area-icon">✦</div><h3>الصحة</h3><p>اهتم بجسدك ونشاطك</p></div>
+    <div class="area"><div class="area-icon">◈</div><h3>العقل</h3><p>تعلم واكتسب المعرفة</p></div>
+    <div class="area"><div class="area-icon">↗</div><h3>المستقبل</h3><p>ابنِ مهاراتك وأهدافك</p></div>
+    <div class="area"><div class="area-icon">◆</div><h3>الانضباط</h3><p>نظّم وقتك وابنِ عاداتك</p></div>
+  </div>
+</section>
+
+<section class="container section" id="features">
+  <div class="section-heading">
+    <small>طريقتك نحو التقدم</small>
+    <h2>كل يوم خطوة إلى الأمام</h2>
+    <p>أدوات بسيطة تساعدك على الاستمرار.</p>
+  </div>
+  <div class="features">
+    <div class="feature"><div class="feature-icon">▦</div><h3>جدولك اليومي</h3><p>نظّم مهامك ووقتك في مكان واحد واضح وسهل الاستخدام.</p></div>
+    <div class="feature"><div class="feature-icon">◎</div><h3>تابع تقدمك</h3><p>راقب إنجازاتك واعرف كيف تتطور مع مرور الأيام.</p></div>
+    <div class="feature"><div class="feature-icon">✧</div><h3>نظام التحفيز</h3><p>اكسب النقاط وتقدم في المستويات مع إنجاز مهامك.</p></div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="final-box">
+    <h2>لا تنتظر اليوم المثالي.</h2>
+    <p>ابدأ بخطوة صغيرة، واجعل الاستمرار طريقك نحو الأفضل.</p>
+    <button class="primary" onclick="goToAreas()">ابدأ رحلتك الآن ←</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <strong>ارتقِ | IRTAQI</strong>
+    <p>ابنِ نفسك، نظّم حياتك، وارتقِ بدينك ودنياك.</p>
+    <p>© <span id="year"></span> جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<script>
+function goToAreas(){
+  document.getElementById('areas').scrollIntoView({behavior:'smooth'});
+}
+function toggleMenu(){
+  const nav=document.querySelector('.nav-links');
+  const open=nav.style.display==='flex';
+  nav.style.display=open?'none':'flex';
+  nav.style.flexDirection='column';
+  nav.style.position='absolute';
+  nav.style.top='76px';
+  nav.style.right='5%';
+  nav.style.left='5%';
+  nav.style.padding='20px';
+  nav.style.background='#10291f';
+  nav.style.border='1px solid #ffffff22';
+  nav.style.borderRadius='14px';
+}
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
