@@ -3,252 +3,377 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ارتقِ | لوحة التحكم</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
 
-:root {
-  --green:#123c2d;
-  --green2:#1c6045;
-  --gold:#d6b66b;
-  --bg:#f4f7f3;
-  --white:#ffffff;
-  --text:#20352b;
-  --muted:#849188;
+:root{
+--green:#123c2d;--green2:#236b4b;--gold:#d6b66b;
+--bg:#f3f7f3;--white:#fff;--text:#20352b;--muted:#849188;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:'Cairo',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
+body{margin:0;font-family:Cairo,sans-serif;background:var(--bg);color:var(--text)}
 header{
-  background:var(--green);
-  color:white;
-  padding:18px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:2px solid var(--gold);
+background:var(--green);color:white;padding:16px 6%;
+display:flex;justify-content:space-between;align-items:center;
+border-bottom:2px solid var(--gold)
 }
-.logo{font-size:25px;font-weight:800;color:var(--gold)}
+.logo{font-size:24px;font-weight:800;color:var(--gold)}
 .logo small{display:block;font-size:10px;letter-spacing:3px;color:white}
 header a{color:white;text-decoration:none;font-size:13px}
-.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.container{max-width:1100px;margin:28px auto;padding:0 17px}
 .welcome{
-  background:linear-gradient(120deg,#103b2c,#236b4b);
-  color:white;
-  padding:28px;
-  border-radius:20px;
-  border:1px solid #b99b56;
-  margin-bottom:25px;
+background:linear-gradient(120deg,#103b2c,#236b4b);
+color:white;padding:26px;border-radius:20px;
+border:1px solid var(--gold);margin-bottom:24px
 }
-.welcome h1{margin:0 0 8px;font-size:25px}
-.welcome p{margin:0;color:#e4eadf;font-size:14px}
-.section-title{font-size:19px;margin:25px 0 14px}
-.tasks,.prayer,.tip{
-  background:white;
-  border-radius:17px;
-  padding:20px;
-  box-shadow:0 4px 18px #183b2810;
+.welcome h1{margin:0 0 7px;font-size:23px}
+.welcome p{margin:0;color:#e4eadf;font-size:13px}
+.section-title{font-size:19px;margin:25px 0 13px}
+.panel{
+background:white;border-radius:17px;padding:18px;
+box-shadow:0 4px 18px #183b2810
 }
 .task{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:12px 0;
-  border-bottom:1px solid #edf0ed;
+display:flex;align-items:center;gap:10px;
+padding:13px 0;border-bottom:1px solid #edf0ed
 }
-.task:last-child{border:0}
-.task input{width:19px;height:19px;accent-color:#258052}
-.task span{flex:1;font-size:14px}
-.task.done span{text-decoration:line-through;color:#89958d}
-.tag{font-size:11px;color:#258052;background:#e9f5ed;padding:4px 9px;border-radius:20px}
-.stats{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
-  margin-top:20px;
+.task:last-child{border-bottom:0}
+.task input[type=checkbox]{width:19px;height:19px;accent-color:#258052}
+.task-info{flex:1;min-width:0}
+.task-name{font-size:14px;font-weight:700;display:block}
+.task-time{font-size:11px;color:var(--muted)}
+.task.done .task-name{text-decoration:line-through;color:#89958d}
+.tag{font-size:10px;padding:4px 8px;border-radius:20px;background:#e9f5ed;color:#258052;white-space:nowrap}
+.actions{display:flex;gap:5px}
+.actions button{border:0;background:#f0f4f0;border-radius:7px;padding:7px;cursor:pointer}
+.add-btn{
+width:100%;margin-top:14px;background:var(--green);color:white;
+border:0;border-radius:11px;padding:13px;font-family:inherit;
+font-size:14px;font-weight:700;cursor:pointer
 }
-.stat{
-  background:white;
-  border-radius:17px;
-  padding:20px;
-  text-align:center;
-  box-shadow:0 4px 18px #183b2810;
-}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.stat{background:white;border-radius:17px;padding:18px;text-align:center}
 .ring{
-  width:115px;height:115px;border-radius:50%;
-  margin:8px auto;
-  display:grid;place-items:center;
-  background:conic-gradient(#258052 0deg,#d6b66b 180deg,#e8eee8 180deg);
-  position:relative;
+width:112px;height:112px;border-radius:50%;margin:12px auto;
+display:grid;place-items:center;position:relative;
+background:conic-gradient(#258052 0deg,#e8eee8 0deg)
 }
-.ring:before{
-  content:"";position:absolute;
-  width:91px;height:91px;border-radius:50%;
-  background:white;
-}
+.ring:before{content:"";position:absolute;width:88px;height:88px;border-radius:50%;background:white}
 .ring strong{position:relative;font-size:23px}
-.stat h3{margin:5px 0;font-size:14px}
-.stat p{margin:0;color:var(--muted);font-size:12px}
-.xp{font-size:30px;font-weight:800;color:#b28b36;margin:12px}
+.stat h3{font-size:14px;margin:3px}
+.stat p{font-size:11px;color:var(--muted)}
+.xp{font-size:29px;font-weight:800;color:#b28b36;margin:17px}
 .prayer-feature{
-  background:linear-gradient(120deg,#123c2d,#1c6045);
-  color:white;border-radius:16px;padding:20px;
-  margin-bottom:14px;
+background:linear-gradient(120deg,#123c2d,#236b4b);
+color:white;border-radius:15px;padding:19px;margin-bottom:13px
 }
 .prayer-feature h3{margin:0 0 5px;color:var(--gold)}
-.prayer-feature p{margin:0;font-size:13px;color:#e4eadf}
-.prayer-times{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:7px;
-}
-.prayer-times div{
-  background:#f2f6f2;padding:12px 4px;
-  text-align:center;border-radius:10px;font-size:12px;
-}
+.prayer-feature p{font-size:12px;margin:0;color:#e4eadf}
+.prayer-times{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.prayer-times div{background:#f2f6f2;padding:11px 3px;text-align:center;border-radius:10px;font-size:11px}
 .prayer-times b{display:block;color:var(--green);margin-bottom:4px}
-.domains{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:12px;
-}
-.domain{
-  background:white;padding:17px 8px;text-align:center;
-  border-radius:15px;box-shadow:0 4px 18px #183b2810;
-}
-.domain .emoji{font-size:25px}
-.domain h3{font-size:13px;margin:8px 0 3px}
-.domain p{font-size:11px;color:var(--muted);margin:0}
-.tip{border-right:4px solid var(--gold);font-size:14px}
+.domains{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.domain{background:white;padding:15px 7px;text-align:center;border-radius:14px}
+.domain .emoji{font-size:24px}
+.domain h3{font-size:12px;margin:7px 0}
+.domain p{font-size:10px;color:var(--muted);margin:0}
+.tip{border-right:4px solid var(--gold);font-size:13px;line-height:2}
 .tip strong{color:var(--green)}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+.modal{
+display:none;position:fixed;inset:0;background:#0009;
+align-items:center;justify-content:center;padding:15px;z-index:10
+}
+.modal.show{display:flex}
+.modal-box{
+background:white;width:100%;max-width:430px;padding:22px;
+border-radius:18px;max-height:90vh;overflow:auto
+}
+.modal-box h2{margin:0 0 15px;font-size:19px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;margin-bottom:5px;font-weight:700}
+.field input,.field select{
+width:100%;padding:11px;border:1px solid #dce5dc;
+border-radius:9px;font-family:inherit;background:white
+}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-buttons{display:flex;gap:9px;margin-top:17px}
+.modal-buttons button{
+flex:1;padding:11px;border:0;border-radius:9px;
+font-family:inherit;cursor:pointer;font-weight:700
+}
+.save{background:var(--green);color:white}
+.cancel{background:#edf1ed;color:#35483c}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:22px 5px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
 @media(max-width:650px){
-  .container{margin:20px auto}
-  .welcome{padding:23px}
-  .welcome h1{font-size:21px}
-  .domains{grid-template-columns:repeat(2,1fr)}
-  .domain:last-child{grid-column:span 2}
-  .prayer-times{gap:5px}
-  .prayer-times div{font-size:10px;padding:10px 2px}
-  .stats{gap:10px}
+.container{margin:19px auto}
+.welcome{padding:22px}
+.domains{grid-template-columns:repeat(2,1fr)}
+.domain:last-child{grid-column:span 2}
+.prayer-times{gap:4px}
+.prayer-times div{font-size:10px}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">ارتقِ <small>IRTAQI</small></div>
-  <a href="index.html">الصفحة الرئيسية</a>
+<div class="logo">ارتقِ <small>IRTAQI</small></div>
+<a href="index.html">الصفحة الرئيسية</a>
 </header>
 
 <main class="container">
 
-  <section class="welcome">
-    <h1>أهلاً بك في رحلتك 🌿</h1>
-    <p>ابنِ نفسك، نظّم حياتك، وارتقِ بدينك ودنياك.</p>
-  </section>
+<section class="welcome">
+<h1>أهلاً بك في رحلتك 🌿</h1>
+<p>ابنِ نفسك، نظّم حياتك، وارتقِ بدينك ودنياك.</p>
+</section>
 
-  <h2 class="section-title">مهام اليوم</h2>
-  <section class="tasks" id="tasks">
-    <label class="task">
-      <input type="checkbox">
-      <span>قراءة القرآن الكريم</span>
-      <small class="tag">العبادة</small>
-    </label>
-    <label class="task">
-      <input type="checkbox">
-      <span>ممارسة الرياضة</span>
-      <small class="tag">الصحة</small>
-    </label>
-    <label class="task">
-      <input type="checkbox">
-      <span>قراءة وتعلم شيء جديد</span>
-      <small class="tag">العقل</small>
-    </label>
-    <label class="task">
-      <input type="checkbox">
-      <span>العمل على أهداف المستقبل</span>
-      <small class="tag">المستقبل</small>
-    </label>
-  </section>
+<h2 class="section-title">مهام اليوم</h2>
+<section class="panel">
+<div id="taskList"></div>
+<button class="add-btn" onclick="openModal()">＋ إضافة مهمة جديدة</button>
+</section>
 
-  <section class="stats">
-    <div class="stat">
-      <h3>إنجاز اليوم</h3>
-      <div class="ring" id="ring">
-        <strong id="percent">0%</strong>
-      </div>
-      <p id="completed">0 من 4 مهام مكتملة</p>
-    </div>
-    <div class="stat">
-      <h3>رصيد النقاط</h3>
-      <div class="xp" id="xp">0 XP</div>
-      <p>أنجز مهامك واجمع النقاط</p>
-    </div>
-  </section>
+<section class="stats">
+<div class="stat">
+<h3>إنجاز اليوم</h3>
+<div class="ring" id="ring"><strong id="percent">0%</strong></div>
+<p id="completed">0 من 0 مهام مكتملة</p>
+</div>
+<div class="stat">
+<h3>رصيد النقاط</h3>
+<div class="xp" id="xp">0 XP</div>
+<p>أنجز مهامك واجمع النقاط</p>
+</div>
+</section>
 
-  <h2 class="section-title">الصلاة القادمة 🕌</h2>
-  <section class="prayer">
-    <div class="prayer-feature">
-      <h3>مواقيت الصلاة</h3>
-      <p>سيتم تحديد الصلاة القادمة والمواقيت حسب موقعك بعد ربط خدمة الصلاة.</p>
-    </div>
-    <div class="prayer-times">
-      <div><b>الفجر</b>—:—</div>
-      <div><b>الظهر</b>—:—</div>
-      <div><b>العصر</b>—:—</div>
-      <div><b>المغرب</b>—:—</div>
-      <div><b>العشاء</b>—:—</div>
-    </div>
-  </section>
+<h2 class="section-title">الصلاة القادمة 🕌</h2>
+<section class="panel">
+<div class="prayer-feature">
+<h3>مواقيت الصلاة</h3>
+<p>سيتم ربط مواقيت الصلاة حسب موقعك في مرحلة لاحقة.</p>
+</div>
+<div class="prayer-times">
+<div><b>الفجر</b>—:—</div>
+<div><b>الظهر</b>—:—</div>
+<div><b>العصر</b>—:—</div>
+<div><b>المغرب</b>—:—</div>
+<div><b>العشاء</b>—:—</div>
+</div>
+</section>
 
-  <h2 class="section-title">مجالات حياتك</h2>
-  <section class="domains">
-    <div class="domain"><div class="emoji">🕌</div><h3>العبادة</h3><p>دينك وعبادتك</p></div>
-    <div class="domain"><div class="emoji">💪</div><h3>الصحة</h3><p>جسمك وصحتك</p></div>
-    <div class="domain"><div class="emoji">🧠</div><h3>العقل</h3><p>علمك ومهاراتك</p></div>
-    <div class="domain"><div class="emoji">🚀</div><h3>المستقبل</h3><p>أهدافك وطموحك</p></div>
-    <div class="domain"><div class="emoji">🎯</div><h3>الانضباط</h3><p>وقتك وعاداتك</p></div>
-  </section>
+<h2 class="section-title">مجالات حياتك</h2>
+<section class="domains">
+<div class="domain"><div class="emoji">🕌</div><h3>العبادة</h3><p>دينك وعبادتك</p></div>
+<div class="domain"><div class="emoji">💪</div><h3>الصحة</h3><p>جسمك وصحتك</p></div>
+<div class="domain"><div class="emoji">🧠</div><h3>العقل</h3><p>علمك ومهاراتك</p></div>
+<div class="domain"><div class="emoji">🚀</div><h3>المستقبل</h3><p>أهدافك وطموحك</p></div>
+<div class="domain"><div class="emoji">🎯</div><h3>الانضباط</h3><p>وقتك وعاداتك</p></div>
+</section>
 
-  <h2 class="section-title">نصيحة اليوم ✨</h2>
-  <section class="tip">
-    <strong>تذكّر:</strong>
-    لا تحتاج أن تغيّر حياتك كلها في يوم واحد.
-    ابدأ بخطوة صغيرة، واستمر عليها.
-  </section>
+<h2 class="section-title">نصيحة اليوم ✨</h2>
+<section class="panel tip">
+<strong>تذكّر:</strong>
+لا تحتاج أن تغيّر حياتك كلها في يوم واحد.
+ابدأ بخطوة صغيرة، واستمر عليها.
+</section>
 
 </main>
 
 <footer>ارتقِ IRTAQI — رحلتك نحو الأفضل تبدأ اليوم.</footer>
 
+<div class="modal" id="modal">
+<div class="modal-box">
+<h2 id="modalTitle">إضافة مهمة جديدة</h2>
+<form id="taskForm">
+<div class="field">
+<label for="taskName">اسم المهمة</label>
+<input id="taskName" required maxlength="70" placeholder="مثلاً: قراءة القرآن">
+</div>
+<div class="field">
+<label for="category">المجال</label>
+<select id="category" required>
+<option value="العبادة">العبادة</option>
+<option value="الصحة">الصحة</option>
+<option value="العقل">العقل</option>
+<option value="المستقبل">المستقبل</option>
+<option value="الانضباط">الانضباط</option>
+</select>
+</div>
+<div class="times">
+<div class="field">
+<label for="start">وقت البداية</label>
+<input id="start" type="time" required>
+</div>
+<div class="field">
+<label for="end">وقت النهاية</label>
+<input id="end" type="time" required>
+</div>
+</div>
+<div class="modal-buttons">
+<button class="save" type="submit">حفظ المهمة</button>
+<button class="cancel" type="button" onclick="closeModal()">إلغاء</button>
+</div>
+</form>
+</div>
+</div>
+
 <script>
-const checks = document.querySelectorAll('#tasks input');
-const percent = document.getElementById('percent');
-const completed = document.getElementById('completed');
-const xp = document.getElementById('xp');
-const ring = document.getElementById('ring');
+const storageKey='irtaqi_tasks_v1';
+let tasks=[];
+let editingId=null;
 
-function updateProgress(){
-  let count = 0;
-  checks.forEach(check => {
-    if(check.checked){
-      count++;
-      check.closest('.task').classList.add('done');
-    } else {
-      check.closest('.task').classList.remove('done');
-    }
-  });
-  const value = Math.round(count / checks.length * 100);
-  percent.textContent = value + '%';
-  completed.textContent = count + ' من ' + checks.length + ' مهام مكتملة';
-  xp.textContent = (count * 10) + ' XP';
-  ring.style.background =
-    `conic-gradient(#258052 ${value * 3.6}deg,#e8eee8 0deg)`;
+try{
+tasks=JSON.parse(localStorage.getItem(storageKey)||'[]');
+if(!Array.isArray(tasks))tasks=[];
+}catch(e){tasks=[]}
+
+const list=document.getElementById('taskList');
+const modal=document.getElementById('modal');
+const form=document.getElementById('taskForm');
+
+function saveTasks(){
+try{
+localStorage.setItem(storageKey,JSON.stringify(tasks));
+}catch(e){
+alert('تعذر حفظ المهام في هذا المتصفح.');
 }
-checks.forEach(check => check.addEventListener('change',updateProgress));
-</script>
+}
 
+function openModal(id=null){
+editingId=id;
+form.reset();
+document.getElementById('modalTitle').textContent=id?'تعديل المهمة':'إضافة مهمة جديدة';
+if(id){
+const task=tasks.find(t=>t.id===id);
+if(!task)return;
+document.getElementById('taskName').value=task.name;
+document.getElementById('category').value=task.category;
+document.getElementById('start').value=task.start;
+document.getElementById('end').value=task.end;
+}
+modal.classList.add('show');
+}
+
+function closeModal(){
+modal.classList.remove('show');
+editingId=null;
+}
+
+form.addEventListener('submit',function(e){
+e.preventDefault();
+const name=document.getElementById('taskName').value.trim();
+const category=document.getElementById('category').value;
+const start=document.getElementById('start').value;
+const end=document.getElementById('end').value;
+
+if(!name||!start||!end)return;
+if(end<=start){
+alert('وقت النهاية يجب أن يكون بعد وقت البداية.');
+return;
+}
+
+if(editingId){
+const task=tasks.find(t=>t.id===editingId);
+if(task){
+task.name=name;
+task.category=category;
+task.start=start;
+task.end=end;
+}
+}else{
+tasks.push({
+id:Date.now().toString(),
+name,category,start,end,done:false
+});
+}
+saveTasks();
+render();
+closeModal();
+});
+
+function toggleTask(id){
+const task=tasks.find(t=>t.id===id);
+if(task)task.done=!task.done;
+saveTasks();
+render();
+}
+
+function deleteTask(id){
+if(!confirm('هل تريد حذف هذه المهمة؟'))return;
+tasks=tasks.filter(t=>t.id!==id);
+saveTasks();
+render();
+}
+
+function render(){
+list.innerHTML='';
+
+if(tasks.length===0){
+list.innerHTML='<div class="empty">لا توجد مهام بعد. أضف أول مهمة وابدأ رحلتك! 🌱</div>';
+}
+
+tasks.sort((a,b)=>a.start.localeCompare(b.start));
+
+tasks.forEach(task=>{
+const row=document.createElement('div');
+row.className='task'+(task.done?' done':'');
+const check=document.createElement('input');
+check.type='checkbox';
+check.checked=task.done;
+check.setAttribute('aria-label','إنجاز المهمة');
+check.addEventListener('change',()=>toggleTask(task.id));
+
+const info=document.createElement('div');
+info.className='task-info';
+const name=document.createElement('span');
+name.className='task-name';
+name.textContent=task.name;
+const time=document.createElement('span');
+time.className='task-time';
+time.textContent=task.start+' - '+task.end;
+info.append(name,time);
+
+const tag=document.createElement('small');
+tag.className='tag';
+tag.textContent=task.category;
+
+const actions=document.createElement('div');
+actions.className='actions';
+const edit=document.createElement('button');
+edit.type='button';
+edit.textContent='✏️';
+edit.title='تعديل';
+edit.addEventListener('click',()=>openModal(task.id));
+const del=document.createElement('button');
+del.type='button';
+del.textContent='🗑️';
+del.title='حذف';
+del.addEventListener('click',()=>deleteTask(task.id));
+actions.append(edit,del);
+
+row.append(check,info,tag,actions);
+list.append(row);
+});
+
+updateStats();
+}
+
+function updateStats(){
+const total=tasks.length;
+const done=tasks.filter(t=>t.done).length;
+const value=total?Math.round(done/total*100):0;
+document.getElementById('percent').textContent=value+'%';
+document.getElementById('completed').textContent=done+' من '+total+' مهام مكتملة';
+document.getElementById('xp').textContent=(done*10)+' XP';
+document.getElementById('ring').style.background=
+`conic-gradient(#258052 ${value*3.6}deg,#e8eee8 0deg)`;
+}
+
+render();
+</script>
 </body>
 </html>
