@@ -3,377 +3,315 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ارتقِ | لوحة التحكم</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
-
 :root{
---green:#123c2d;--green2:#236b4b;--gold:#d6b66b;
---bg:#f3f7f3;--white:#fff;--text:#20352b;--muted:#849188;
+ --bg:#071b16;--panel:#102820;--panel2:#16372c;
+ --green:#20b879;--gold:#e6bd65;--white:#f2f7f3;
+ --muted:#a9beb3;--border:#244438;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:Cairo,sans-serif;background:var(--bg);color:var(--text)}
-header{
-background:var(--green);color:white;padding:16px 6%;
-display:flex;justify-content:space-between;align-items:center;
-border-bottom:2px solid var(--gold)
-}
-.logo{font-size:24px;font-weight:800;color:var(--gold)}
-.logo small{display:block;font-size:10px;letter-spacing:3px;color:white}
-header a{color:white;text-decoration:none;font-size:13px}
-.container{max-width:1100px;margin:28px auto;padding:0 17px}
-.welcome{
-background:linear-gradient(120deg,#103b2c,#236b4b);
-color:white;padding:26px;border-radius:20px;
-border:1px solid var(--gold);margin-bottom:24px
-}
-.welcome h1{margin:0 0 7px;font-size:23px}
-.welcome p{margin:0;color:#e4eadf;font-size:13px}
-.section-title{font-size:19px;margin:25px 0 13px}
-.panel{
-background:white;border-radius:17px;padding:18px;
-box-shadow:0 4px 18px #183b2810
-}
-.task{
-display:flex;align-items:center;gap:10px;
-padding:13px 0;border-bottom:1px solid #edf0ed
-}
-.task:last-child{border-bottom:0}
-.task input[type=checkbox]{width:19px;height:19px;accent-color:#258052}
+body{margin:0;background:var(--bg);color:var(--white);
+ font-family:Arial,Tahoma,sans-serif;transition:.3s}
+body.light{--bg:#eef5f0;--panel:#fff;--panel2:#e4f0e8;
+ --white:#17372b;--muted:#62796c;--border:#d2e2d7}
+header{display:flex;justify-content:space-between;align-items:center;
+ padding:17px 5%;border-bottom:1px solid var(--border)}
+.logo{font-size:25px;font-weight:bold;color:var(--gold)}
+.logo small{display:block;font-size:10px;letter-spacing:3px;color:var(--muted)}
+button{border:0;border-radius:10px;padding:11px 16px;
+ cursor:pointer;font-weight:bold;font-size:14px}
+.gold{background:var(--gold);color:#17251c}
+.green{background:var(--green);color:#06291d}
+.outline{background:transparent;color:var(--white);
+ border:1px solid var(--border)}
+main{max-width:1100px;margin:auto;padding:25px 16px 90px}
+.welcome{background:linear-gradient(120deg,#164b37,#102820);
+ border:1px solid #32634b;border-radius:20px;padding:25px;margin-bottom:18px}
+.welcome h1{margin:0 0 10px;font-size:25px}
+.welcome p{color:#c5d9ce;line-height:1.8;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--border);
+ border-radius:16px;padding:18px}
+.stat{text-align:center}
+.stat strong{display:block;font-size:25px;color:var(--gold);margin:8px}
+.muted{color:var(--muted);font-size:13px}
+.section-title{display:flex;justify-content:space-between;
+ align-items:center;margin:25px 0 13px}
+.section-title h2{font-size:19px;margin:0}
+.progress{height:10px;background:var(--panel2);border-radius:20px;
+ overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;background:var(--green);
+ border-radius:20px}
+.task{display:flex;align-items:center;gap:12px;margin:10px 0;
+ padding:14px;background:var(--panel);border:1px solid var(--border);
+ border-radius:13px}
+.task.done{opacity:.65}
+.task.done .task-name{text-decoration:line-through;color:var(--green)}
 .task-info{flex:1;min-width:0}
-.task-name{font-size:14px;font-weight:700;display:block}
-.task-time{font-size:11px;color:var(--muted)}
-.task.done .task-name{text-decoration:line-through;color:#89958d}
-.tag{font-size:10px;padding:4px 8px;border-radius:20px;background:#e9f5ed;color:#258052;white-space:nowrap}
-.actions{display:flex;gap:5px}
-.actions button{border:0;background:#f0f4f0;border-radius:7px;padding:7px;cursor:pointer}
-.add-btn{
-width:100%;margin-top:14px;background:var(--green);color:white;
-border:0;border-radius:11px;padding:13px;font-family:inherit;
-font-size:14px;font-weight:700;cursor:pointer
-}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
-.stat{background:white;border-radius:17px;padding:18px;text-align:center}
-.ring{
-width:112px;height:112px;border-radius:50%;margin:12px auto;
-display:grid;place-items:center;position:relative;
-background:conic-gradient(#258052 0deg,#e8eee8 0deg)
-}
-.ring:before{content:"";position:absolute;width:88px;height:88px;border-radius:50%;background:white}
-.ring strong{position:relative;font-size:23px}
-.stat h3{font-size:14px;margin:3px}
-.stat p{font-size:11px;color:var(--muted)}
-.xp{font-size:29px;font-weight:800;color:#b28b36;margin:17px}
-.prayer-feature{
-background:linear-gradient(120deg,#123c2d,#236b4b);
-color:white;border-radius:15px;padding:19px;margin-bottom:13px
-}
-.prayer-feature h3{margin:0 0 5px;color:var(--gold)}
-.prayer-feature p{font-size:12px;margin:0;color:#e4eadf}
-.prayer-times{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.prayer-times div{background:#f2f6f2;padding:11px 3px;text-align:center;border-radius:10px;font-size:11px}
-.prayer-times b{display:block;color:var(--green);margin-bottom:4px}
-.domains{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.domain{background:white;padding:15px 7px;text-align:center;border-radius:14px}
-.domain .emoji{font-size:24px}
-.domain h3{font-size:12px;margin:7px 0}
-.domain p{font-size:10px;color:var(--muted);margin:0}
-.tip{border-right:4px solid var(--gold);font-size:13px;line-height:2}
-.tip strong{color:var(--green)}
-.modal{
-display:none;position:fixed;inset:0;background:#0009;
-align-items:center;justify-content:center;padding:15px;z-index:10
-}
-.modal.show{display:flex}
-.modal-box{
-background:white;width:100%;max-width:430px;padding:22px;
-border-radius:18px;max-height:90vh;overflow:auto
-}
-.modal-box h2{margin:0 0 15px;font-size:19px}
-.field{margin-bottom:13px}
-.field label{display:block;font-size:12px;margin-bottom:5px;font-weight:700}
-.field input,.field select{
-width:100%;padding:11px;border:1px solid #dce5dc;
-border-radius:9px;font-family:inherit;background:white
-}
-.times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.modal-buttons{display:flex;gap:9px;margin-top:17px}
-.modal-buttons button{
-flex:1;padding:11px;border:0;border-radius:9px;
-font-family:inherit;cursor:pointer;font-weight:700
-}
-.save{background:var(--green);color:white}
-.cancel{background:#edf1ed;color:#35483c}
-.empty{text-align:center;color:var(--muted);font-size:13px;padding:22px 5px}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
+.task-name{font-weight:bold;margin-bottom:6px}
+.task-time{font-size:12px;color:var(--muted)}
+.task-actions{display:flex;gap:5px;flex-wrap:wrap}
+.task-actions button{padding:8px;font-size:12px}
+.check{width:22px;height:22px;accent-color:var(--green)}
+.tag{font-size:11px;padding:5px 8px;border-radius:7px;
+ background:var(--panel2);color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.field{text-align:center;padding:15px 8px}
+.field strong{display:block;margin:8px 0;color:var(--gold)}
+.field .progress{height:6px}
+.prayer{border-right:4px solid var(--gold)}
+.tip{line-height:1.8}
+.bottom{position:fixed;bottom:0;left:0;right:0;
+ background:var(--panel);border-top:1px solid var(--border);
+ display:flex;justify-content:space-around;padding:13px 5px;
+ font-size:12px;color:var(--muted)}
+.bottom span{cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:#000b;
+ align-items:center;justify-content:center;padding:15px;z-index:5}
+.modal-box{background:var(--panel);border:1px solid var(--border);
+ border-radius:18px;padding:22px;width:100%;max-width:400px}
+input,select{width:100%;padding:12px;margin:8px 0 14px;
+ border-radius:9px;border:1px solid var(--border);
+ background:var(--bg);color:var(--white)}
+label{font-size:13px;color:var(--muted)}
+.modal-buttons{display:flex;gap:8px}
+.modal-buttons button{flex:1}
 @media(max-width:650px){
-.container{margin:19px auto}
-.welcome{padding:22px}
-.domains{grid-template-columns:repeat(2,1fr)}
-.domain:last-child{grid-column:span 2}
-.prayer-times{gap:4px}
-.prayer-times div{font-size:10px}
+ .stats{grid-template-columns:repeat(3,1fr)}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .task{flex-wrap:wrap}
+ .task-actions{width:100%;padding-right:32px}
+ .welcome h1{font-size:21px}
 }
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">ارتقِ <small>IRTAQI</small></div>
-<a href="index.html">الصفحة الرئيسية</a>
+ <div class="logo">ارتقِ <small>IRTAQI</small></div>
+ <button class="outline" onclick="toggleTheme()">☀️ / 🌙</button>
 </header>
 
-<main class="container">
+<main>
+ <section class="welcome">
+  <h1>أهلاً بك في رحلتك نحو الأفضل 👋</h1>
+  <p>ابنِ عاداتك، نظّم وقتك، واصنع حياة تفتخر بها.</p>
+  <p style="margin-top:12px">مستواك: <b id="level">مبتدئ</b>
+   &nbsp; | &nbsp; XP: <b id="xp">0</b>
+   &nbsp; | &nbsp; 🔥 <b id="streak">1</b> يوم</p>
+ </section>
 
-<section class="welcome">
-<h1>أهلاً بك في رحلتك 🌿</h1>
-<p>ابنِ نفسك، نظّم حياتك، وارتقِ بدينك ودنياك.</p>
-</section>
+ <div class="stats">
+  <div class="card stat"><div class="muted">إنجاز اليوم</div>
+   <strong id="percent">0%</strong><div class="muted">نسبة الإنجاز</div></div>
+  <div class="card stat"><div class="muted">المهام المكتملة</div>
+   <strong id="completed">0</strong><div class="muted">من <span id="total">0</span></div></div>
+  <div class="card stat"><div class="muted">الوقت المتبقي</div>
+   <strong id="remaining">--</strong><div class="muted">حتى منتصف الليل</div></div>
+ </div>
 
-<h2 class="section-title">مهام اليوم</h2>
-<section class="panel">
-<div id="taskList"></div>
-<button class="add-btn" onclick="openModal()">＋ إضافة مهمة جديدة</button>
-</section>
+ <div class="card prayer">
+  <div class="muted">🕌 الصلاة القادمة</div>
+  <h2>مواقيت الصلاة</h2>
+  <p class="muted">أضف مواقيت الصلاة حسب مدينتك وتحقق منها يومياً.</p>
+ </div>
 
-<section class="stats">
-<div class="stat">
-<h3>إنجاز اليوم</h3>
-<div class="ring" id="ring"><strong id="percent">0%</strong></div>
-<p id="completed">0 من 0 مهام مكتملة</p>
-</div>
-<div class="stat">
-<h3>رصيد النقاط</h3>
-<div class="xp" id="xp">0 XP</div>
-<p>أنجز مهامك واجمع النقاط</p>
-</div>
-</section>
+ <div class="section-title">
+  <h2>📋 مهام اليوم</h2>
+  <button class="green" onclick="openModal()">+ إضافة مهمة</button>
+ </div>
+ <div class="card">
+  <div class="muted">تقدمك اليوم</div>
+  <div class="progress"><span id="mainProgress" style="width:0%"></span></div>
+  <div id="tasks"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+   <button class="gold" onclick="finishDay()">إنهاء اليوم</button>
+   <button class="outline" onclick="copyYesterday()">نسخ مهام اليوم السابق</button>
+   <button class="outline" onclick="newDay()">بدء يوم جديد</button>
+  </div>
+ </div>
 
-<h2 class="section-title">الصلاة القادمة 🕌</h2>
-<section class="panel">
-<div class="prayer-feature">
-<h3>مواقيت الصلاة</h3>
-<p>سيتم ربط مواقيت الصلاة حسب موقعك في مرحلة لاحقة.</p>
-</div>
-<div class="prayer-times">
-<div><b>الفجر</b>—:—</div>
-<div><b>الظهر</b>—:—</div>
-<div><b>العصر</b>—:—</div>
-<div><b>المغرب</b>—:—</div>
-<div><b>العشاء</b>—:—</div>
-</div>
-</section>
+ <div class="section-title"><h2>🌱 مجالات حياتك</h2></div>
+ <div class="grid" id="fields"></div>
 
-<h2 class="section-title">مجالات حياتك</h2>
-<section class="domains">
-<div class="domain"><div class="emoji">🕌</div><h3>العبادة</h3><p>دينك وعبادتك</p></div>
-<div class="domain"><div class="emoji">💪</div><h3>الصحة</h3><p>جسمك وصحتك</p></div>
-<div class="domain"><div class="emoji">🧠</div><h3>العقل</h3><p>علمك ومهاراتك</p></div>
-<div class="domain"><div class="emoji">🚀</div><h3>المستقبل</h3><p>أهدافك وطموحك</p></div>
-<div class="domain"><div class="emoji">🎯</div><h3>الانضباط</h3><p>وقتك وعاداتك</p></div>
-</section>
+ <div class="section-title"><h2>🏆 آخر إنجازاتك</h2></div>
+ <div class="card" id="achievements"><p class="muted">ستظهر مهامك المكتملة هنا.</p></div>
 
-<h2 class="section-title">نصيحة اليوم ✨</h2>
-<section class="panel tip">
-<strong>تذكّر:</strong>
-لا تحتاج أن تغيّر حياتك كلها في يوم واحد.
-ابدأ بخطوة صغيرة، واستمر عليها.
-</section>
+ <div class="section-title"><h2>💡 نصيحة اليوم</h2></div>
+ <div class="card tip" id="tip"></div>
 
+ <div class="section-title"><h2>🥇 ترتيب المستخدمين</h2></div>
+ <div class="card">
+  <p>🥇 المستخدم الأول — 520 XP</p>
+  <p>🥈 المستخدم الثاني — 430 XP</p>
+  <p>🥉 المستخدم الثالث — 350 XP</p>
+  <p class="muted">ترتيب تجريبي، يحتاج إلى قاعدة بيانات ليصبح حقيقياً.</p>
+ </div>
 </main>
 
-<footer>ارتقِ IRTAQI — رحلتك نحو الأفضل تبدأ اليوم.</footer>
+<nav class="bottom">
+ <span onclick="window.scrollTo(0,0)">🏠 الرئيسية</span>
+ <span onclick="document.getElementById('tasks').scrollIntoView()">📋 مهامي</span>
+ <span onclick="document.getElementById('fields').scrollIntoView()">📊 مجالاتي</span>
+ <span onclick="toggleTheme()">⚙️ المظهر</span>
+</nav>
 
 <div class="modal" id="modal">
-<div class="modal-box">
-<h2 id="modalTitle">إضافة مهمة جديدة</h2>
-<form id="taskForm">
-<div class="field">
-<label for="taskName">اسم المهمة</label>
-<input id="taskName" required maxlength="70" placeholder="مثلاً: قراءة القرآن">
-</div>
-<div class="field">
-<label for="category">المجال</label>
-<select id="category" required>
-<option value="العبادة">العبادة</option>
-<option value="الصحة">الصحة</option>
-<option value="العقل">العقل</option>
-<option value="المستقبل">المستقبل</option>
-<option value="الانضباط">الانضباط</option>
-</select>
-</div>
-<div class="times">
-<div class="field">
-<label for="start">وقت البداية</label>
-<input id="start" type="time" required>
-</div>
-<div class="field">
-<label for="end">وقت النهاية</label>
-<input id="end" type="time" required>
-</div>
-</div>
-<div class="modal-buttons">
-<button class="save" type="submit">حفظ المهمة</button>
-<button class="cancel" type="button" onclick="closeModal()">إلغاء</button>
-</div>
-</form>
-</div>
+ <div class="modal-box">
+  <h2 id="modalTitle">إضافة مهمة</h2>
+  <label>اسم المهمة</label>
+  <input id="taskName" placeholder="مثلاً: قراءة القرآن">
+  <label>المجال</label>
+  <select id="taskField">
+   <option>العبادة</option><option>الصحة</option>
+   <option>العقل</option><option>المستقبل</option>
+   <option>الانضباط</option>
+  </select>
+  <label>وقت البداية</label><input type="time" id="start">
+  <label>وقت النهاية</label><input type="time" id="end">
+  <div class="modal-buttons">
+   <button class="green" onclick="saveTask()">حفظ</button>
+   <button class="outline" onclick="closeModal()">إلغاء</button>
+  </div>
+ </div>
 </div>
 
 <script>
-const storageKey='irtaqi_tasks_v1';
-let tasks=[];
-let editingId=null;
+let tasks=JSON.parse(localStorage.getItem("irtaqi_tasks_v1")||"[]");
+let xp=Number(localStorage.getItem("irtaqi_xp")||0);
+let editing=null;
+let previousTasks=JSON.parse(localStorage.getItem("irtaqi_previous")||"[]");
 
-try{
-tasks=JSON.parse(localStorage.getItem(storageKey)||'[]');
-if(!Array.isArray(tasks))tasks=[];
-}catch(e){tasks=[]}
+const fields=["العبادة","الصحة","العقل","المستقبل","الانضباط"];
+const tips=[
+"ابدأ يومك بخطوة صغيرة، فالاستمرار أهم من الكمال.",
+"لا تنتظر الحماس؛ ابدأ، وسيأتي الحماس أثناء العمل.",
+"حافظ على صلاتك، واجعلها أساس تنظيم يومك.",
+"خصص وقتاً لتطوير عقلك، ولو بعشر دقائق يومياً.",
+"قلل المشتتات، وامنح كل مهمة وقتها."
+];
 
-const list=document.getElementById('taskList');
-const modal=document.getElementById('modal');
-const form=document.getElementById('taskForm');
-
-function saveTasks(){
-try{
-localStorage.setItem(storageKey,JSON.stringify(tasks));
-}catch(e){
-alert('تعذر حفظ المهام في هذا المتصفح.');
+function store(){
+ localStorage.setItem("irtaqi_tasks_v1",JSON.stringify(tasks));
+ localStorage.setItem("irtaqi_xp",xp);
 }
-}
-
 function openModal(id=null){
-editingId=id;
-form.reset();
-document.getElementById('modalTitle').textContent=id?'تعديل المهمة':'إضافة مهمة جديدة';
-if(id){
-const task=tasks.find(t=>t.id===id);
-if(!task)return;
-document.getElementById('taskName').value=task.name;
-document.getElementById('category').value=task.category;
-document.getElementById('start').value=task.start;
-document.getElementById('end').value=task.end;
+ editing=id;
+ document.getElementById("modalTitle").textContent=id===null?"إضافة مهمة":"تعديل المهمة";
+ let t=id===null?null:tasks[id];
+ document.getElementById("taskName").value=t?.name||"";
+ document.getElementById("taskField").value=t?.field||"العبادة";
+ document.getElementById("start").value=t?.start||"";
+ document.getElementById("end").value=t?.end||"";
+ document.getElementById("modal").style.display="flex";
 }
-modal.classList.add('show');
+function closeModal(){document.getElementById("modal").style.display="none"}
+function saveTask(){
+ let name=document.getElementById("taskName").value.trim();
+ let start=document.getElementById("start").value;
+ let end=document.getElementById("end").value;
+ if(!name||!start||!end){alert("أدخل اسم المهمة ووقت البداية والنهاية.");return}
+ if(start>=end){alert("وقت النهاية يجب أن يكون بعد البداية.");return}
+ let item={name,field:document.getElementById("taskField").value,start,end,done:false};
+ if(editing===null)tasks.push(item);else tasks[editing]={...tasks[editing],...item};
+ store();closeModal();render();
 }
-
-function closeModal(){
-modal.classList.remove('show');
-editingId=null;
+function toggleTask(i){
+ if(!tasks[i].done){tasks[i].done=true;xp+=10}
+ else{tasks[i].done=false;xp=Math.max(0,xp-10)}
+ store();render();
 }
-
-form.addEventListener('submit',function(e){
-e.preventDefault();
-const name=document.getElementById('taskName').value.trim();
-const category=document.getElementById('category').value;
-const start=document.getElementById('start').value;
-const end=document.getElementById('end').value;
-
-if(!name||!start||!end)return;
-if(end<=start){
-alert('وقت النهاية يجب أن يكون بعد وقت البداية.');
-return;
+function deleteTask(i){
+ if(confirm("هل تريد حذف هذه المهمة؟")){
+  tasks.splice(i,1);store();render();
+ }
 }
-
-if(editingId){
-const task=tasks.find(t=>t.id===editingId);
-if(task){
-task.name=name;
-task.category=category;
-task.start=start;
-task.end=end;
+function postponeTask(i){
+ let time=prompt("أدخل وقت البداية الجديد (مثلاً 17:00)");
+ if(!time)return;
+ let end=prompt("أدخل وقت النهاية الجديد (مثلاً 18:00)");
+ if(!end||time>=end){alert("تحقق من الأوقات.");return}
+ tasks[i].start=time;tasks[i].end=end;store();render();
 }
-}else{
-tasks.push({
-id:Date.now().toString(),
-name,category,start,end,done:false
-});
-}
-saveTasks();
-render();
-closeModal();
-});
-
-function toggleTask(id){
-const task=tasks.find(t=>t.id===id);
-if(task)task.done=!task.done;
-saveTasks();
-render();
-}
-
-function deleteTask(id){
-if(!confirm('هل تريد حذف هذه المهمة؟'))return;
-tasks=tasks.filter(t=>t.id!==id);
-saveTasks();
-render();
-}
-
 function render(){
-list.innerHTML='';
-
-if(tasks.length===0){
-list.innerHTML='<div class="empty">لا توجد مهام بعد. أضف أول مهمة وابدأ رحلتك! 🌱</div>';
+ let done=tasks.filter(t=>t.done).length;
+ let pct=tasks.length?Math.round(done/tasks.length*100):0;
+ document.getElementById("percent").textContent=pct+"%";
+ document.getElementById("completed").textContent=done;
+ document.getElementById("total").textContent=tasks.length;
+ document.getElementById("xp").textContent=xp;
+ document.getElementById("level").textContent=
+  xp>=1000?"محترف":xp>=500?"متقدم":xp>=200?"ملتزم":xp>=50?"مجتهد":"مبتدئ";
+ document.getElementById("mainProgress").style.width=pct+"%";
+ document.getElementById("tasks").innerHTML=tasks.map((t,i)=>`
+ <div class="task ${t.done?"done":""}">
+  <input class="check" type="checkbox" ${t.done?"checked":""}
+   onchange="toggleTask(${i})">
+  <div class="task-info">
+   <div class="task-name">${escapeHTML(t.name)}</div>
+   <div class="task-time">${t.start} — ${t.end}</div>
+  </div>
+  <span class="tag">${escapeHTML(t.field)}</span>
+  <div class="task-actions">
+   <button class="outline" onclick="openModal(${i})">تعديل</button>
+   <button class="outline" onclick="postponeTask(${i})">تأجيل</button>
+   <button class="outline" onclick="deleteTask(${i})">حذف</button>
+  </div>
+ </div>`).join("")||'<p class="muted">لا توجد مهام بعد. أضف أول مهمة لك!</p>';
+ document.getElementById("achievements").innerHTML=
+  tasks.filter(t=>t.done).slice(-3).reverse().map(t=>
+  `<p>✅ ${escapeHTML(t.name)} <span class="muted">+10 XP</span></p>`
+  ).join("")||'<p class="muted">ستظهر إنجازاتك هنا.</p>';
+ document.getElementById("fields").innerHTML=fields.map(f=>{
+  let list=tasks.filter(t=>t.field===f);
+  let d=list.filter(t=>t.done).length;
+  let p=list.length?Math.round(d/list.length*100):0;
+  return `<div class="card field"><div>${f}</div>
+   <strong>${p}%</strong><div class="progress">
+   <span style="width:${p}%"></span></div>
+   <small class="muted">${d}/${list.length} مهام</small></div>`;
+ }).join("");
 }
-
-tasks.sort((a,b)=>a.start.localeCompare(b.start));
-
-tasks.forEach(task=>{
-const row=document.createElement('div');
-row.className='task'+(task.done?' done':'');
-const check=document.createElement('input');
-check.type='checkbox';
-check.checked=task.done;
-check.setAttribute('aria-label','إنجاز المهمة');
-check.addEventListener('change',()=>toggleTask(task.id));
-
-const info=document.createElement('div');
-info.className='task-info';
-const name=document.createElement('span');
-name.className='task-name';
-name.textContent=task.name;
-const time=document.createElement('span');
-time.className='task-time';
-time.textContent=task.start+' - '+task.end;
-info.append(name,time);
-
-const tag=document.createElement('small');
-tag.className='tag';
-tag.textContent=task.category;
-
-const actions=document.createElement('div');
-actions.className='actions';
-const edit=document.createElement('button');
-edit.type='button';
-edit.textContent='✏️';
-edit.title='تعديل';
-edit.addEventListener('click',()=>openModal(task.id));
-const del=document.createElement('button');
-del.type='button';
-del.textContent='🗑️';
-del.title='حذف';
-del.addEventListener('click',()=>deleteTask(task.id));
-actions.append(edit,del);
-
-row.append(check,info,tag,actions);
-list.append(row);
-});
-
-updateStats();
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
-function updateStats(){
-const total=tasks.length;
-const done=tasks.filter(t=>t.done).length;
-const value=total?Math.round(done/total*100):0;
-document.getElementById('percent').textContent=value+'%';
-document.getElementById('completed').textContent=done+' من '+total+' مهام مكتملة';
-document.getElementById('xp').textContent=(done*10)+' XP';
-document.getElementById('ring').style.background=
-`conic-gradient(#258052 ${value*3.6}deg,#e8eee8 0deg)`;
+function toggleTheme(){
+ document.body.classList.toggle("light");
+ localStorage.setItem("irtaqi_theme",document.body.classList.contains("light")?"light":"dark");
 }
-
-render();
+function updateTime(){
+ let now=new Date();
+ let mins=23*60+59-(now.getHours()*60+now.getMinutes());
+ document.getElementById("remaining").textContent=
+ Math.floor(mins/60)+" س "+(mins%60)+" د";
+}
+function finishDay(){
+ let done=tasks.filter(t=>t.done).length;
+ alert("ملخص يومك\nالمهام المكتملة: "+done+" من "+tasks.length+
+ "\nنسبة الإنجاز: "+(tasks.length?Math.round(done/tasks.length*100):0)+"%"+
+ "\nXP: "+xp);
+}
+function copyYesterday(){
+ if(!previousTasks.length){alert("لا توجد مهام سابقة محفوظة.");return}
+ let copies=previousTasks.map(t=>({...t,done:false}));
+ tasks=tasks.concat(copies);store();render();
+}
+function newDay(){
+ if(!confirm("هل تريد بدء يوم جديد؟"))return;
+ previousTasks=tasks.map(t=>({...t}));
+ localStorage.setItem("irtaqi_previous",JSON.stringify(previousTasks));
+ let unfinished=tasks.filter(t=>!t.done);
+ if(unfinished.length&&confirm("هل تريد نقل المهام غير المكتملة إلى اليوم الجديد؟")){
+  tasks=unfinished.map(t=>({...t,done:false}));
+ }else{tasks=[]}
+ store();render();
+}
+document.getElementById("tip").textContent=
+ tips[Math.floor(Date.now()/86400000)%tips.length];
+if(localStorage.getItem("irtaqi_theme")==="light")document.body.classList.add("light");
+render();updateTime();setInterval(updateTime,60000);
 </script>
 </body>
 </html>
